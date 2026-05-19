@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CXO Connext – Together, We Create Impact That Lasts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #CC1F1F;
+    --red-dark: #9B1515;
+    --red-bright: #E82020;
+    --black: #0D0D0D;
+    --off-white: #F5F2EE;
+    --warm-gray: #C8C0B8;
+    --gold: #D4A843;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(204,31,31,0.2);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo-box {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    line-height: 1;
+  }
+  .nav-logo-box span { display: block; }
+  .nav-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red-bright); }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 2px; background: var(--red);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 92px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .hero-title .accent { color: var(--red); }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--off-white);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: var(--red-bright); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--off-white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: 1px solid rgba(245,242,238,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-wrap {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a0505 0%, #2d0a0a 40%, #1a0808 100%);
+  }
+  .hero-image-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to left, transparent 40%, var(--black) 100%);
+  }
+
+  /* Geometric accent */
+  .hero-geo {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px; height: 420px;
+    border: 1px solid rgba(204,31,31,0.15);
+    transform-origin: center;
+    animation: spin-slow 40s linear infinite;
+  }
+  .hero-geo::before {
+    content: '';
+    position: absolute; inset: 40px;
+    border: 1px solid rgba(204,31,31,0.1);
+  }
+  @keyframes spin-slow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .hero-big-number {
+    position: absolute;
+    bottom: 40px; right: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    line-height: 1;
+    color: rgba(204,31,31,0.07);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Silhouette figures (CSS art) */
+  .hero-figures {
+    position: absolute;
+    bottom: 0; left: 0; right: 0; top: 0;
+    z-index: 2;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .hero-figures svg {
+    width: 80%; max-width: 500px;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 40px rgba(204,31,31,0.3));
+  }
+
+  /* Stat bar below hero */
+  .stat-bar {
+    background: var(--red);
+    display: flex; justify-content: center; align-items: center;
+    gap: 0;
+    overflow: hidden;
+  }
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 28px 20px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+  }
+  .about::before {
+    content: 'ABOUT';
+    position: absolute;
+    top: 60px; left: 50px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    letter-spacing: 8px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 24px; height: 2px; background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .about-text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-bottom: 24px;
+  }
+
+  .about-highlight {
+    border-left: 3px solid var(--red);
+    padding-left: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--off-white);
+    line-height: 1.6;
+    margin-top: 32px;
+  }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .about-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .about-card:hover {
+    background: rgba(204,31,31,0.07);
+    border-color: rgba(204,31,31,0.3);
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .about-card:hover::before { transform: scaleX(1); }
+
+  .about-card-icon {
+    font-size: 28px; margin-bottom: 14px;
+  }
+  .about-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 8px;
+  }
+  .about-card-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  /* ── MISSION ── */
+  .mission {
+    background: var(--red);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission::before {
+    content: '1M';
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(0,0,0,0.12);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .mission-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .mission-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+  }
+  .mission-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 100px);
+    line-height: 0.9;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .mission-text {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+  }
+  .mission-areas {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .mission-area {
+    background: rgba(0,0,0,0.12);
+    padding: 28px 24px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: background 0.2s;
+  }
+  .mission-area:hover { background: rgba(0,0,0,0.22); }
+  .mission-area-icon { font-size: 24px; flex-shrink: 0; }
+  .mission-area-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  /* ── WHO WE BRING TOGETHER ── */
+  .network {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .network-inner { max-width: 1200px; margin: 0 auto; }
+  .network-header { text-align: center; margin-bottom: 80px; }
+  .network-header .section-eyebrow { justify-content: center; }
+  .network-header .section-eyebrow::before { display: none; }
+  .network-header .section-eyebrow::after {
+    content: ''; width: 24px; height: 2px; background: var(--red);
+  }
+
+  .network-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .network-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 32px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .network-card:hover {
+    background: rgba(204,31,31,0.08);
+    border-color: rgba(204,31,31,0.4);
+    transform: translateY(-4px);
+  }
+  .network-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .network-card-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 12px;
+  }
+  .network-card-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  /* ── FOCUS AREAS ── */
+  .focus {
+    background: rgba(255,255,255,0.02);
+    padding: 120px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .focus-inner { max-width: 1200px; margin: 0 auto; }
+  .focus-header { margin-bottom: 64px; }
+
+  .focus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .focus-card {
+    padding: 48px 36px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .focus-card:hover { background: rgba(204,31,31,0.05); border-color: rgba(204,31,31,0.25); }
+  .focus-card-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(204,31,31,0.12);
+    position: absolute; top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .focus-card-icon { font-size: 36px; margin-bottom: 20px; }
+  .focus-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 12px;
+  }
+  .focus-card-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  /* ── APP COMING SOON ── */
+  .app-section {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .app-badge {
+    display: inline-block;
+    background: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    color: #fff;
+    margin-bottom: 24px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  .app-visual {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .app-visual::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 32px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .app-visual-dots {
+    position: absolute; top: 10px; left: 16px;
+    display: flex; gap: 6px;
+  }
+  .app-visual-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .app-visual-dot:nth-child(1) { background: #FF5F56; }
+  .app-visual-dot:nth-child(2) { background: #FFBD2E; }
+  .app-visual-dot:nth-child(3) { background: #27C93F; }
+
+  .app-chart {
+    margin-top: 48px;
+    display: flex; align-items: flex-end; gap: 8px; height: 120px;
+  }
+  .app-bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--red-dark), var(--red-bright));
+    border-radius: 2px 2px 0 0;
+    transition: height 0.3s;
+    animation: bar-grow 1s ease both;
+  }
+  @keyframes bar-grow { from { transform: scaleY(0); transform-origin: bottom; } }
+
+  .app-kpis {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px;
+  }
+  .app-kpi {
+    background: rgba(255,255,255,0.03);
+    padding: 14px 16px; border-radius: 4px;
+  }
+  .app-kpi-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--red); line-height: 1;
+  }
+  .app-kpi-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--warm-gray); margin-top: 2px;
+  }
+
+  /* ── COLLABORATE ── */
+  .cta-section {
+    background: var(--red);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(0,0,0,0.05) 60px,
+      rgba(0,0,0,0.05) 61px
+    );
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    color: #fff;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-dots {
+    display: flex; justify-content: center; align-items: center; gap: 20px;
+    margin-bottom: 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    position: relative;
+  }
+  .cta-dot { color: rgba(255,255,255,0.4); font-size: 20px; }
+  .cta-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 48px;
+    position: relative;
+    max-width: 560px; margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-btn {
+    background: #fff;
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .cta-btn:hover { background: var(--off-white); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(204,31,31,0.2);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand .logo-box {
+    background: var(--red);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    padding: 8px 14px;
+    display: inline-block;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 280px;
+  }
+  .footer-contact {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .footer-contact a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--warm-gray);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--red); }
+  .footer-contact .icon { font-size: 14px; }
+
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--red); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(200,192,184,0.5);
+    letter-spacing: 0.5px;
+  }
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(204,31,31,0.5);
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 24px; }
+    .about, .focus-grid, .network-grid { grid-template-columns: 1fr; }
+    .about { padding: 80px 24px; gap: 48px; }
+    .mission-inner { grid-template-columns: 1fr; gap: 40px; }
+    .mission { padding: 80px 24px; }
+    .network { padding: 80px 24px; }
+    .focus { padding: 80px 24px; }
+    .focus-grid { grid-template-columns: 1fr 1fr; }
+    .app-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .stat-bar { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-box"><span>CXO</span><span>CONNEXT</span></div>
+    <div class="nav-tagline">Creating Impact That Lasts</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#focus">Focus Areas</a></li>
+    <li><a href="#network">Network</a></li>
+    <li><a href="#app">Platform</a></li>
+  </ul>
+  <a href="mailto:team@cxoconnext.com" class="nav-cta">Join Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Non-Profit Organisation</div>
+    <h1 class="hero-title reveal">Together,<br/><span class="accent">We Create</span></h1>
+    <div class="hero-subtitle reveal">Impact That Lasts</div>
+    <p class="hero-desc reveal">
+      CXO Connext enables powerful collaboration between industry leaders, 
+      educational institutions, CSR teams, startups, and subject matter experts — 
+      driving transformative change at scale.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="mailto:team@cxoconnext.com" class="btn-primary">Partner With Us</a>
+      <a href="#mission" class="btn-outline">Our Mission</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-geo"></div>
+      <div class="hero-big-number">1M</div>
+      <!-- SVG silhouette of people helping each other -->
+      <div class="hero-figures">
+        <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- mountain -->
+          <path d="M0 300 L180 80 L280 180 L350 60 L500 300 Z" fill="rgba(204,31,31,0.15)"/>
+          <path d="M0 300 L180 80 L280 180 L350 60 L500 300 Z" stroke="rgba(204,31,31,0.3)" stroke-width="1" fill="none"/>
+          <!-- figure 1 -->
+          <ellipse cx="200" cy="95" rx="10" ry="10" fill="rgba(255,255,255,0.7)"/>
+          <line x1="200" y1="105" x2="200" y2="145" stroke="rgba(255,255,255,0.7)" stroke-width="3"/>
+          <line x1="200" y1="115" x2="183" y2="130" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+          <line x1="200" y1="115" x2="215" y2="107" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+          <line x1="200" y1="145" x2="188" y2="170" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+          <line x1="200" y1="145" x2="212" y2="170" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+          <!-- figure 2 (being helped) -->
+          <ellipse cx="248" cy="130" rx="10" ry="10" fill="rgba(255,255,255,0.6)"/>
+          <line x1="248" y1="140" x2="235" y2="172" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+          <line x1="248" y1="150" x2="230" y2="143" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+          <line x1="248" y1="150" x2="215" y2="115" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+          <line x1="235" y1="172" x2="225" y2="195" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+          <line x1="235" y1="172" x2="248" y2="197" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+          <!-- figure 3 -->
+          <ellipse cx="305" cy="85" rx="10" ry="10" fill="rgba(255,255,255,0.55)"/>
+          <line x1="305" y1="95" x2="305" y2="138" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+          <line x1="305" y1="108" x2="290" y2="100" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+          <line x1="305" y1="108" x2="318" y2="118" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+          <line x1="305" y1="138" x2="295" y2="165" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+          <line x1="305" y1="138" x2="317" y2="165" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+          <!-- handshake line -->
+          <path d="M215 115 Q225 108 230 143" stroke="rgba(204,31,31,0.6)" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <div class="stat-num">80+</div>
+    <div class="stat-label">Active CXOs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1M</div>
+    <div class="stat-label">Lives to Impact</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Focus Areas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100+</div>
+    <div class="stat-label">Institutions Reached</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Potential for Change</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-eyebrow reveal">Who We Are</div>
+    <h2 class="section-title reveal">Enabling<br/>Collaboration<br/>That Scales</h2>
+    <p class="about-text reveal">
+      CXO Connext is a non-profit organisation dedicated to enabling collaboration between 
+      industry leaders, educational institutions, CSR teams, startups, and subject matter experts.
+    </p>
+    <p class="about-text reveal">
+      We bring together experienced CXOs, domain experts, educators, and industry practitioners 
+      to support scalable transformation initiatives across schools, colleges, youth communities, 
+      startups, and social impact programs.
+    </p>
+    <div class="about-highlight reveal">
+      "Let's make impact, together."
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <div class="about-card">
+      <div class="about-card-icon">🎓</div>
+      <div class="about-card-title">Education</div>
+      <div class="about-card-text">Transforming schools and colleges through expert-led initiatives and mentorship programs.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🚀</div>
+      <div class="about-card-title">Startups</div>
+      <div class="about-card-text">Fuelling entrepreneurs with guidance from industry CXOs and domain specialists.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🤝</div>
+      <div class="about-card-title">CSR Teams</div>
+      <div class="about-card-text">Channelling corporate social responsibility into structured, measurable social impact.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌐</div>
+      <div class="about-card-title">Communities</div>
+      <div class="about-card-text">Empowering youth communities to drive change through skills and support networks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <div>
+      <div class="mission-label reveal">Our Mission</div>
+      <div class="mission-big reveal">Empowering<br/>1 Million<br/>Lives</div>
+      <p class="mission-text reveal">
+        By creating meaningful impact through systematic interventions — connecting the right people, 
+        the right resources, and the right intent to produce lasting societal change.
+      </p>
+    </div>
+    <div class="mission-areas reveal">
+      <div class="mission-area">
+        <div class="mission-area-icon">👩‍💼</div>
+        <div class="mission-area-name">Youth & Women Empowerment</div>
+      </div>
+      <div class="mission-area">
+        <div class="mission-area-icon">💛</div>
+        <div class="mission-area-name">Wellness & Wellbeing</div>
+      </div>
+      <div class="mission-area">
+        <div class="mission-area-icon">🚀</div>
+        <div class="mission-area-name">Entrepreneurship</div>
+      </div>
+      <div class="mission-area">
+        <div class="mission-area-icon">🎯</div>
+        <div class="mission-area-name">Skill Development</div>
+      </div>
+      <div class="mission-area">
+        <div class="mission-area-icon">🤖</div>
+        <div class="mission-area-name">Emerging Technologies</div>
+      </div>
+      <div class="mission-area">
+        <div class="mission-area-icon">♻️</div>
+        <div class="mission-area-name">Sustainability & Circular Economy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section class="network" id="network">
+  <div class="network-inner">
+    <div class="network-header">
+      <div class="section-eyebrow reveal">Our Network</div>
+      <h2 class="section-title reveal">Who We Bring Together</h2>
+    </div>
+    <div class="network-grid reveal">
+      <div class="network-card">
+        <div class="network-card-num">80+</div>
+        <div class="network-card-role">CXOs</div>
+        <div class="network-card-desc">Senior industry leaders actively mentoring and advising across sectors.</div>
+      </div>
+      <div class="network-card">
+        <div class="network-card-num">∞</div>
+        <div class="network-card-role">Domain Experts</div>
+        <div class="network-card-desc">Deep specialists contributing subject matter knowledge for real-world impact.</div>
+      </div>
+      <div class="network-card">
+        <div class="network-card-num">100+</div>
+        <div class="network-card-role">Educators</div>
+        <div class="network-card-desc">School and college faculty engaged in co-designing transformative programs.</div>
+      </div>
+      <div class="network-card">
+        <div class="network-card-num">1K+</div>
+        <div class="network-card-role">Practitioners</div>
+        <div class="network-card-desc">Industry professionals actively participating in workshops, bootcamps, and mentorship.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section class="focus" id="focus">
+  <div class="focus-inner">
+    <div class="focus-header">
+      <div class="section-eyebrow reveal">Where We Work</div>
+      <h2 class="section-title reveal">Six Areas of<br/>Systemic Change</h2>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-card reveal">
+        <div class="focus-card-number">01</div>
+        <div class="focus-card-icon">👩‍💼</div>
+        <div class="focus-card-title">Youth & Women Empowerment</div>
+        <div class="focus-card-desc">Building the next generation of confident, capable, and conscious leaders through targeted programs and mentorship.</div>
+      </div>
+      <div class="focus-card reveal">
+        <div class="focus-card-number">02</div>
+        <div class="focus-card-icon">💛</div>
+        <div class="focus-card-title">Wellness & Wellbeing</div>
+        <div class="focus-card-desc">Championing mental, physical, and emotional health initiatives across communities and institutions.</div>
+      </div>
+      <div class="focus-card reveal">
+        <div class="focus-card-number">03</div>
+        <div class="focus-card-icon">🚀</div>
+        <div class="focus-card-title">Entrepreneurship</div>
+        <div class="focus-card-desc">Nurturing a startup ecosystem by connecting aspiring founders with experienced CXO mentors and industry networks.</div>
+      </div>
+      <div class="focus-card reveal">
+        <div class="focus-card-number">04</div>
+        <div class="focus-card-icon">🎯</div>
+        <div class="focus-card-title">Skill Development</div>
+        <div class="focus-card-desc">Equipping youth and professionals with relevant, in-demand skills through workshops, certifications, and hands-on training.</div>
+      </div>
+      <div class="focus-card reveal">
+        <div class="focus-card-number">05</div>
+        <div class="focus-card-icon">🤖</div>
+        <div class="focus-card-title">Emerging Technologies</div>
+        <div class="focus-card-desc">Demystifying AI, blockchain, and other frontier technologies for institutions and social impact organisations.</div>
+      </div>
+      <div class="focus-card reveal">
+        <div class="focus-card-number">06</div>
+        <div class="focus-card-icon">♻️</div>
+        <div class="focus-card-title">Sustainability & Circular Economy</div>
+        <div class="focus-card-desc">Driving awareness and action around environmental responsibility and regenerative business models.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SECTION -->
+<section id="app">
+  <div class="app-section">
+    <div>
+      <div class="app-badge">Coming Soon</div>
+      <div class="section-eyebrow reveal">Our Platform</div>
+      <h2 class="section-title reveal">Web-Based<br/>Impact<br/>Dashboard</h2>
+      <p class="about-text reveal">
+        A powerful web application to track the performance and real-world impact of all 
+        CXO Connext initiatives — giving stakeholders, partners, and sponsors clear, 
+        data-driven visibility into the change being created.
+      </p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:32px;" class="reveal">
+        <li style="display:flex; align-items:center; gap:12px; font-size:14px; color:var(--warm-gray);">
+          <span style="color:var(--red); font-size:18px;">✦</span> Real-time initiative tracking
+        </li>
+        <li style="display:flex; align-items:center; gap:12px; font-size:14px; color:var(--warm-gray);">
+          <span style="color:var(--red); font-size:18px;">✦</span> CXO engagement metrics
+        </li>
+        <li style="display:flex; align-items:center; gap:12px; font-size:14px; color:var(--warm-gray);">
+          <span style="color:var(--red); font-size:18px;">✦</span> Impact reports for CSR & donors
+        </li>
+        <li style="display:flex; align-items:center; gap:12px; font-size:14px; color:var(--warm-gray);">
+          <span style="color:var(--red); font-size:18px;">✦</span> Community collaboration tools
+        </li>
+      </ul>
+    </div>
+    <div class="app-visual reveal">
+      <div class="app-visual-dots">
+        <div class="app-visual-dot"></div>
+        <div class="app-visual-dot"></div>
+        <div class="app-visual-dot"></div>
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--warm-gray); margin-bottom:16px;">Impact Overview</div>
+      <div class="app-chart">
+        <div class="app-bar" style="height:45%; animation-delay:0.1s;"></div>
+        <div class="app-bar" style="height:65%; animation-delay:0.2s;"></div>
+        <div class="app-bar" style="height:50%; animation-delay:0.3s;"></div>
+        <div class="app-bar" style="height:80%; animation-delay:0.4s;"></div>
+        <div class="app-bar" style="height:60%; animation-delay:0.5s;"></div>
+        <div class="app-bar" style="height:90%; animation-delay:0.6s;"></div>
+        <div class="app-bar" style="height:72%; animation-delay:0.7s;"></div>
+        <div class="app-bar" style="height:100%; animation-delay:0.8s;"></div>
+      </div>
+      <div class="app-kpis">
+        <div class="app-kpi">
+          <div class="app-kpi-val">80+</div>
+          <div class="app-kpi-label">CXOs Active</div>
+        </div>
+        <div class="app-kpi">
+          <div class="app-kpi-val">6</div>
+          <div class="app-kpi-label">Focus Areas</div>
+        </div>
+        <div class="app-kpi">
+          <div class="app-kpi-val">1M</div>
+          <div class="app-kpi-label">Lives Goal</div>
+        </div>
+        <div class="app-kpi">
+          <div class="app-kpi-val">↑</div>
+          <div class="app-kpi-label">Growing Fast</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-title">Collaborate · Contribute · Create Change</div>
+  <div class="cta-dots">
+    <span>Collaborate</span>
+    <span class="cta-dot">•</span>
+    <span>Contribute</span>
+    <span class="cta-dot">•</span>
+    <span>Create Change</span>
+  </div>
+  <p class="cta-sub">
+    Join us in building a better future through partnerships and purpose.<br/>
+    Together, let's make impact that truly lasts.
+  </p>
+  <a href="mailto:team@cxoconnext.com" class="cta-btn">Get Involved Today</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-box">CXO<br/>CONNEXT</div>
+      <p>
+        A non-profit organisation enabling collaboration between industry leaders, 
+        educational institutions, CSR teams, startups, and subject matter experts.
+      </p>
+      <div class="footer-contact">
+        <a href="mailto:team@cxoconnext.com"><span class="icon">✉</span> team@cxoconnext.com</a>
+        <a href="tel:+919322450744"><span class="icon">📞</span> +91 93224 50744</a>
+        <a href="https://www.cxoconnext.com" target="_blank"><span class="icon">🌐</span> www.cxoconnext.com</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Organisation</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#mission">Our Mission</a></li>
+        <li><a href="#network">Our Network</a></li>
+        <li><a href="#focus">Focus Areas</a></li>
+        <li><a href="#app">Platform</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Focus Areas</div>
+      <ul class="footer-links">
+        <li><a href="#">Youth & Women Empowerment</a></li>
+        <li><a href="#">Wellness & Wellbeing</a></li>
+        <li><a href="#">Entrepreneurship</a></li>
+        <li><a href="#">Skill Development</a></li>
+        <li><a href="#">Emerging Technologies</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">CSR Collaboration</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 CXO Connext. All rights reserved. Non-Profit Organisation.</div>
+    <div class="footer-tagline">Together, We Create Impact That Lasts</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.borderBottomColor =
+      window.scrollY > 50 ? 'rgba(204,31,31,0.4)' : 'rgba(204,31,31,0.2)';
+  });
+</script>
+</body>
+</html>
